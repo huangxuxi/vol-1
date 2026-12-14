@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AkuntaKu</title>
+  <script>document.documentElement.classList.add('js');document.documentElement.dataset.theme = (function(){try{return JSON.parse(localStorage.getItem('ak_theme'))||'light'}catch(e){return 'light'}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="laporan">
+  <div id="navbar"></div>
+
+  <main id="main">
+    <section class="page-hero no-print">
+      <div class="container">
+        <span class="eyebrow">Laporan Keuangan</span>
+        <h1>Laporan keuangan <span class="gradient-text" id="lap-nama-usaha">Personal &amp; Usaha</span></h1>
+        <p class="muted">Format jurnal akuntansi sederhana berdasarkan urutan akun, nominal, tanggal, dan status pembayaran.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px">
+      <div class="container">
+        <!-- Filter Periode -->
+        <div class="card filter-bar no-print">
+          <div class="field">
+            <label for="filter-tahun">Tahun</label>
+            <select id="filter-tahun" class="input"></select>
+          </div>
+          <div class="field">
+            <label for="filter-tipe-periode">Periode</label>
+            <select id="filter-tipe-periode" class="input">
+              <option value="bulan">Bulanan</option>
+              <option value="tahun">Tahunan</option>
+            </select>
+          </div>
+          <div class="field" id="wrap-bulan">
+            <label for="filter-bulan">Bulan</label>
+            <select id="filter-bulan" class="input"></select>
+          </div>
+          <div class="field">
+            <label for="filter-lap-status">Status</label>
+            <select id="filter-lap-status" class="input">
+              <option value="">Semua Status</option>
+              <option value="Lunas">Lunas</option>
+              <option value="Belum Lunas">Belum Lunas</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-outline" id="btn-csv"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+            <button type="button" class="btn btn-dark" id="btn-print"><i class="fa-solid fa-print"></i> Cetak / PDF</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs no-print" role="tablist">
+          <button role="tab" data-tab="jurnal" aria-selected="true">Jurnal Transaksi (Urutan Akun)</button>
+          <button role="tab" data-tab="rekap_akun" aria-selected="false">Rekapitulasi per Akun</button>
+        </div>
+
+        <!-- KPI Ringkasan -->
+        <div class="kpi-grid no-print" id="summary-cards" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px"></div>
+        <!-- Grafik -->
+        <div class="chart-grid no-print">
+          <div class="card">
+            <div class="section-title"><h2 id="line-title">Tren Pemasukan vs Pengeluaran</h2></div>
+            <div class="chart-box"><canvas id="chart-line"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="section-title"><h2>Komposisi Pengeluaran</h2></div>
+            <div class="chart-box"><canvas id="chart-donut"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Dokumen Laporan Keuangan Akuntansi -->
+        <div class="card">
+          <div class="acc-header">
+            <h2 id="acc-doc-title">Laporan Keuangan</h2>
+            <p class="muted" style="margin:2px 0 0" id="acc-doc-entity">Entitas: Keuangan Personal &amp; Usaha</p>
+          </div>
+          <div style="text-align:right">
+            <strong id="acc-doc-period">Periode: Desember 2026</strong><br>
+            <small class="muted" id="acc-doc-date">Dicetak: -</small>
+          </div>
+        </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="tbl-head"></thead>
+              <tbody id="tbl-body"></tbody>
+            </table>
+          </div>
+
+          <div class="acc-summary-box" id="acc-summary-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

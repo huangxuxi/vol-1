@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AkuntaKu</title>
+  <script>document.documentElement.classList.add('js');document.documentElement.dataset.theme = (function(){try{return JSON.parse(localStorage.getItem('ak_theme'))||'light'}catch(e){return 'light'}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <div id="navbar"></div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-wallet"></i> Pencatatan Keuangan Mandiri</span>
+          <h1>Keuangan pribadi &amp; usaha <span class="gradient-text">tercatat rapi</span> setiap hari.</h1>
+          <p class="lead">Catat pemasukan, pantau pengeluaran per kategori, dan unduh laporan keuangan otomatis langsung dari browsermu — tanpa biaya langganan.</p>
+          <div class="hero-cta">
+            <a href="dashboard.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-book"></i> Buka Buku Kas</a>
+            <a href="laporan.html" class="btn btn-outline btn-lg"><i class="fa-solid fa-chart-pie"></i> Lihat Laporan</a>
+          </div>
+        </div>
+
+        <!-- Preview Ringkasan -->
+        <div class="mockup glass">
+          <div class="mock-top"><span></span><span></span><span></span><em>Buku Kas Personal &amp; UMKM</em></div>
+          <div class="mock-kpis" id="home-preview-kpis">
+            <div class="mock-kpi"><small>Saldo Kas</small><strong id="prev-saldo">Rp 0</strong></div>
+            <div class="mock-kpi"><small>Pemasukan</small><strong class="up" id="prev-masuk">Rp 0</strong></div>
+            <div class="mock-kpi"><small>Pengeluaran</small><strong class="down" id="prev-keluar">Rp 0</strong></div>
+          </div>
+          <div class="mock-rows" id="home-preview-rows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FITUR -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Fitur Utama</span>
+          <h2>Sederhana, cepat, dan siap pakai</h2>
+          <p class="muted">Dirancang khusus untuk kebutuhan pribadi, freelancer, maupun bisnis perorangan.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card hover reveal"><div class="card-icon"><i class="fa-solid fa-pen-to-square"></i></div><h3>Catat Transaksi Cepat</h3><p class="muted">Tambah pemasukan dan pengeluaran harian beserta kode akun dan status pembayarannya.</p></article>
+          <article class="card hover reveal"><div class="card-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Grafik Arus Kas</h3><p class="muted">Visualisasi perbandingan uang masuk dan uang keluar agar kondisi kas selalu terkendali.</p></article>
+          <article class="card hover reveal"><div class="card-icon"><i class="fa-solid fa-file-export"></i></div><h3>Export CSV &amp; PDF</h3><p class="muted">Unduh rekap laporan bulanan maupun tahunan dengan format akuntansi sederhana.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section class="section section-alt" id="cara-kerja">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Alur Penggunaan</span><h2>Mulai dalam 3 langkah ringan</h2></div>
+        <div class="grid grid-3">
+          <div class="card step reveal"><div class="num">1</div><h3>Atur Profil &amp; Saldo Awal</h3><p class="muted">Isi nama pemilik, nama usaha/dompet, dan saldo awal kas di menu Profil.</p></div>
+          <div class="card step reveal"><div class="num">2</div><h3>Catat Pemasukan &amp; Pengeluaran</h3><p class="muted">Input setiap transaksi harian di Buku Kas agar saldo terhitung otomatis.</p></div>
+          <div class="card step reveal"><div class="num">3</div><h3>Pantau &amp; Unduh Laporan</h3><p class="muted">Cek ringkasan jurnal transaksi dan arus kas per periode di halaman Laporan.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Pertanyaan Umum</h2></div>
+        <div class="faq reveal">
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">Apakah aplikasi ini gratis digunakan?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><div><p>Ya, 100% gratis dan mandiri tanpa paket berbayar. Semua fitur pencatatan dan laporan terbuka penuh.</p></div></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">Di mana data keuangan saya disimpan?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><div><p>Seluruh data tersimpan secara lokal di browser perangkat Anda (localStorage) sehingga privasi terjaga dan tidak dikirim ke server luar.</p></div></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false">Bisakah dipakai untuk memisahkan uang pribadi dan usaha?<i class="fa-solid fa-plus"></i></button><div class="faq-a"><div><p>Bisa. Anda dapat menggunakan kode akun untuk membedakan transaksi pribadi dan operasional usaha, lalu memfilternya di Buku Kas maupun Laporan.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

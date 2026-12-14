@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AkuntaKu</title>
+  <script>document.documentElement.classList.add('js');document.documentElement.dataset.theme = (function(){try{return JSON.parse(localStorage.getItem('ak_theme'))||'light'}catch(e){return 'light'}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profil">
+  <div id="navbar"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Pengaturan</span>
+        <h1>Profil <span class="gradient-text">Personal / Usaha</span></h1>
+        <p class="muted">Sesuaikan identitas pencatatan dan saldo awal kas Anda.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px">
+      <div class="container" style="max-width:640px">
+        <div class="card">
+          <form id="profil-form" novalidate>
+            <div class="field">
+              <label for="p-nama">Nama Pemilik</label>
+              <div class="input-wrap"><i class="fa-regular fa-user lead"></i><input id="p-nama" type="text" placeholder="Contoh: Budi Santoso" required></div>
+            </div>
+            <div class="field">
+              <label for="p-usaha">Nama Usaha / Label Dompet</label>
+              <div class="input-wrap"><i class="fa-solid fa-store lead"></i><input id="p-usaha" type="text" placeholder="Contoh: Keuangan Pribadi / Kopi Senja" required></div>
+            </div>
+            <div class="field">
+              <label for="p-jenis">Jenis Pencatatan</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-layer-group lead"></i>
+                <select id="p-jenis">
+                  <option value="Personal / Pribadi">Personal / Pribadi</option>
+                  <option value="Bisnis Perorangan / UMKM">Bisnis Perorangan / UMKM</option>
+                  <option value="Freelancer">Freelancer / Pekerja Lepas</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="p-saldo">Saldo Awal Kas (Rp)</label>
+              <div class="input-wrap"><i class="fa-solid fa-coins lead"></i><input id="p-saldo" type="number" min="0" step="1000" placeholder="0"></div>
+              <small class="muted">Saldo awal sebelum transaksi dicatat di Buku Kas.</small>
+              <small class="hint" id="p-saldo-preview"></small>
+            </div>
+            <div class="flex between wrap gap-8 mt-24">
+              <div class="btn-group">
+                <button type="button" class="btn btn-outline" id="btn-reset-demo"><i class="fa-solid fa-rotate"></i> Data Contoh</button>
+                <button type="button" class="btn btn-outline" id="btn-clear-all"><i class="fa-solid fa-eraser"></i> Kosongkan Transaksi</button>
+                <button type="button" class="btn btn-outline" id="btn-backup"><i class="fa-solid fa-download"></i> Cadangkan (JSON)</button>
+                <button type="button" class="btn btn-outline" id="btn-restore"><i class="fa-solid fa-upload"></i> Pulihkan</button>
+                <input type="file" id="file-restore" accept="application/json,.json" hidden>
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Simpan &amp; Buka Buku Kas</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

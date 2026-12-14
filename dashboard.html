@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AkuntaKu</title>
+  <script>document.documentElement.classList.add('js');document.documentElement.dataset.theme = (function(){try{return JSON.parse(localStorage.getItem('ak_theme'))||'light'}catch(e){return 'light'}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+
+  <div class="admin-layout" id="admin-app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu navigasi">
+      <a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-wallet"></i></span><span class="brand-text">AkuntaKu</span></a>
+      <button type="button" class="side-tab active" data-panel="panel-ringkasan"><i class="fa-solid fa-gauge-high"></i><span>Ringkasan Kas</span></button>
+      <button type="button" class="side-tab" data-panel="panel-transaksi"><i class="fa-solid fa-money-bill-transfer"></i><span>Buku Transaksi</span></button>
+      <button type="button" class="side-tab" data-panel="panel-aktivitas"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat Aktivitas</span></button>
+      <a href="laporan.html"><i class="fa-solid fa-file-invoice-dollar"></i><span>Laporan Keuangan</span></a>
+      <a href="profil.html"><i class="fa-solid fa-user-gear"></i><span>Profil &amp; Saldo Awal</span></a>
+      <div class="spacer"></div>
+      <a href="index.html"><i class="fa-solid fa-house"></i><span>Beranda</span></a>
+    </aside>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <button class="icon-btn" id="sidebar-toggle" aria-label="Buka atau ciutkan sidebar" aria-expanded="true"><i class="fa-solid fa-bars"></i></button>
+        <div class="input-wrap search">
+          <i class="fa-solid fa-magnifying-glass lead"></i>
+          <input id="tx-search" type="search" placeholder="Cari keterangan atau akun…" autocomplete="off">
+        </div>
+        <div class="right">
+          <button class="icon-btn js-theme-toggle" aria-label="Ganti tema"><i class="fa-solid fa-moon"></i></button>
+          <a href="profil.html" class="profile-chip" title="Atur Profil">
+            <span class="av" id="top-avatar">A</span>
+            <span id="top-usaha">Keuangan Pribadi</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content" id="main">
+
+        <!-- TAB 1: RINGKASAN KAS -->
+        <section class="dash-panel active" id="panel-ringkasan">
+          <div class="flex between center-y wrap gap-16">
+            <div>
+              <h1 style="font-size:1.55rem;margin:0" id="dash-title">Ringkasan Keuangan</h1>
+              <p class="muted" style="margin:4px 0 0" id="dash-subtitle">Pantau arus kas masuk, keluar, dan saldo terkini.</p>
+            </div>
+            <button type="button" class="btn btn-primary js-open-add"><i class="fa-solid fa-plus"></i> Catat Transaksi</button>
+          </div>
+
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="admin-two">
+            <div class="card">
+              <div class="section-title"><h2>Pemasukan vs Pengeluaran (6 Bulan Terakhir)</h2></div>
+              <div class="chart-box"><canvas id="chart-trend"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="section-title"><h2>Pengeluaran per Akun</h2></div>
+              <div class="chart-box"><canvas id="chart-kategori"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: BUKU TRANSAKSI -->
+        <section class="dash-panel" id="panel-transaksi">
+          <div class="flex between center-y wrap gap-16">
+            <div>
+              <h1 style="font-size:1.55rem;margin:0">Buku Transaksi</h1>
+              <p class="muted" style="margin:4px 0 0">Daftar pencatatan pemasukan dan pengeluaran harian.</p>
+            </div>
+            <button type="button" class="btn btn-primary js-open-add"><i class="fa-solid fa-plus"></i> Catat Transaksi</button>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <h2>Daftar Transaksi</h2>
+              <div class="flex gap-8 wrap center-y">
+                <select id="filter-tipe" class="input" style="width:auto">
+                  <option value="">Semua Tipe</option>
+                  <option value="Pemasukan">Pemasukan</option>
+                  <option value="Pengeluaran">Pengeluaran</option>
+                  <option value="Hutang">Hutang</option>
+                  <option value="Piutang">Piutang</option>
+                </select>
+                <select id="filter-status" class="input" style="width:auto">
+                  <option value="">Semua Status</option>
+                  <option value="Lunas">Lunas</option>
+                  <option value="Belum Lunas">Belum Lunas</option>
+                </select>
+                <select id="filter-kategori" class="input" style="width:auto">
+                  <option value="">Semua Akun</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Kode &amp; Akun</th>
+                    <th>Keterangan</th>
+                    <th>Tipe</th>
+                    <th>Status</th>
+                    <th class="num-cell">Nominal</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-body"></tbody>
+              </table>
+            </div>
+            <div class="pager"><span id="tx-info"></span><div class="pages" id="tx-pager"></div></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: RIWAYAT AKTIVITAS -->
+        <section class="dash-panel" id="panel-aktivitas">
+          <div class="flex between center-y wrap gap-16">
+            <div>
+              <h1 style="font-size:1.55rem;margin:0">Riwayat Aktivitas</h1>
+              <p class="muted" style="margin:4px 0 0">Log pencatatan dan perubahan transaksi keuangan.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-clear-log">Bersihkan Log</button>
+          </div>
+          <div class="card">
+            <ul class="log" id="activity-log"></ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Edit Transaksi -->
+  <div class="modal-backdrop" id="tx-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
+      <div class="modal-head">
+        <h3 id="tx-modal-title">Catat Transaksi Baru</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="tx-form" novalidate>
+        <input type="hidden" id="f-id">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-tipe">Tipe Transaksi</label>
+            <select id="f-tipe" class="input" required>
+              <option value="Pemasukan">Pemasukan (+)</option>
+              <option value="Pengeluaran">Pengeluaran (-)</option>
+              <option value="Hutang">Hutang (Pinjaman / Tempo)</option>
+              <option value="Piutang">Piutang (Pendapatan Tertunda)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-tanggal">Tanggal Transaksi</label>
+            <input id="f-tanggal" class="input" type="date" required>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-kategori">Akun / Kategori</label>
+            <select id="f-kategori" class="input" required></select>
+          </div>
+          <div class="field">
+            <label for="f-status">Status Pembayaran</label>
+            <select id="f-status" class="input" required>
+              <option value="Lunas">Lunas</option>
+              <option value="Belum Lunas">Belum Lunas</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-ket">Keterangan</label>
+          <input id="f-ket" class="input" type="text" placeholder="Contoh: Penjualan produk / Beli bahan baku" required>
+          <p class="field-error" id="err-ket"></p>
+        </div>
+        <div class="field">
+          <label for="f-nominal">Nominal (Rp)</label>
+          <input id="f-nominal" class="input" type="number" min="1" step="100" placeholder="50000" required>
+          <p class="field-error" id="err-nominal"></p>
+          <small class="hint" id="f-nominal-preview"></small>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
