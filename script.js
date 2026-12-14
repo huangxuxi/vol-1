@@ -146,23 +146,13 @@ function tglMundur(hari) {
 function seedData(force = false) {
   if (getData(KEYS.seeded) && !force) return;
   setData(KEYS.profil, {
-    nama: 'Pemilik Usaha',
-    usaha: 'Keuangan Personal & Usaha',
-    jenis: 'Bisnis Perorangan / UMKM',
-    saldoAwal: 5000000
+    nama: '',
+    usaha: 'Keuangan Pribadi',
+    jenis: 'Personal / Pribadi',
+    saldoAwal: 0
   });
-  const contoh = [
-    { id: 'T1', tanggal: tglMundur(1), tipe: 'Pemasukan', kategori: '401 - Pendapatan Penjualan', keterangan: 'Penjualan harian produk', status: 'Lunas', nominal: 1250000 },
-    { id: 'T2', tanggal: tglMundur(2), tipe: 'Pengeluaran', kategori: '501 - Beban Bahan Baku / Stok', keterangan: 'Belanja stok bahan baku', status: 'Lunas', nominal: 480000 },
-    { id: 'T3', tanggal: tglMundur(3), tipe: 'Piutang', kategori: '102 - Piutang Usaha / Pelanggan', keterangan: 'Invoice proyek Klien Toko Maju', status: 'Belum Lunas', nominal: 1500000 },
-    { id: 'T4', tanggal: tglMundur(4), tipe: 'Hutang', kategori: '201 - Hutang Usaha / Supplier', keterangan: 'Belanja tempo Supplier Bahan', status: 'Belum Lunas', nominal: 750000 },
-    { id: 'T5', tanggal: tglMundur(5), tipe: 'Pengeluaran', kategori: '502 - Beban Operasional & Listrik', keterangan: 'Token listrik & kuota internet', status: 'Lunas', nominal: 250000 },
-    { id: 'T6', tanggal: tglMundur(7), tipe: 'Pemasukan', kategori: '402 - Pendapatan Jasa / Freelance', keterangan: 'Pembayaran proyek klien', status: 'Lunas', nominal: 2100000 }
-  ];
-  setData(KEYS.transaksi, contoh);
-  setData(KEYS.log, [
-    { id: 1, teks: 'Data contoh keuangan, hutang, & piutang dimuat', ikon: 'fa-circle-check', waktu: new Date().toISOString() }
-  ]);
+  setData(KEYS.transaksi, []);
+  setData(KEYS.log, []);
   setData(KEYS.seeded, true);
 }
 
@@ -200,15 +190,25 @@ function renderNavbar() {
       <a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-wallet"></i></span>AkuntaKu</a>
       <nav class="nav-menu" id="nav-menu">${links}</nav>
       <div class="nav-actions">
-        <button class="icon-btn js-theme-toggle" aria-label="Ganti mode terang/gelap"><i class="fa-solid fa-moon"></i></button>
+        <button type="button" class="icon-btn js-theme-toggle" aria-label="Ganti mode terang/gelap"><i class="fa-solid fa-moon"></i></button>
         <a class="btn btn-primary btn-sm nav-cta" href="dashboard.html"><i class="fa-solid fa-plus"></i> Catat Transaksi</a>
-        <button class="icon-btn nav-burger" id="nav-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu"><i class="fa-solid fa-bars"></i></button>
+        <button type="button" class="icon-btn nav-burger" id="nav-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu"><i class="fa-solid fa-bars"></i></button>
       </div>
     </div>
   </header>`;
   const nav = $('#site-nav'), menu = $('#nav-menu'), burger = $('#nav-burger');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
-  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
+  burger.addEventListener('click', e => {
+    e.stopPropagation();
+    const o = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(o));
+  });
+  document.addEventListener('click', e => {
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
 function renderFooter() {

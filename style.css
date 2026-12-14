@@ -386,8 +386,10 @@ th.num-cell { text-align: right; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
 }
+.nav-burger { display: none; }
 @media (max-width: 820px) {
   .nav-burger { display: inline-grid; }
+  .nav-burger i, .icon-btn i { pointer-events: none; }
   .nav-cta { display: none; }
   .nav-menu {
     position: fixed; top: 70px; left: 12px; right: 12px; flex-direction: column; padding: 12px;
